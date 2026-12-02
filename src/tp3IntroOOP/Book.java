@@ -8,7 +8,7 @@ public class Book {
 	    private String author;
 	    private double price;
 	    private int year;
-       
+        private int pages;
 	    // 2. Static Attribute (shared by all objects)
 	    private static int bookCount = 0;
 
@@ -18,22 +18,26 @@ public class Book {
 	        this.author = "Unknown";
 	        this.price = 1.0;
 	        this.year = 2026;
+	        // task 1
+	        this.pages = 1; 
 	        bookCount++;
 	    }
 
 	    // 4. Parameterized Constructor (with validation)
-	    public Book(String title, String author, double price, int year) {
+	    public Book(String title, String author, double price, int year, int pages) {
 	        // Use setters to reuse validation logic
 	        setTitle(title);
 	        setAuthor(author);
 	        setPrice(price);
 	        setYear(year);
+	        // task 1
+	        setPages(pages); 
 	        bookCount++;
 	    }
 
 	    // 5. Copy Constructor
 	    public Book(Book other) {
-	        this(other.title, other.author, other.price, other.year);
+	        this(other.title, other.author, other.price, other.year, other.pages); // task1
 	    }
 
 	    // 6. Getters
@@ -41,7 +45,12 @@ public class Book {
 	    public String getAuthor() { return author; }
 	    public double getPrice() { return price; }
 	    public int getYear() { return year; }
+	    // task 1
+	    public int getPages() { return pages;} 
 	    public static int getBookCount() { return bookCount; }
+	    public boolean isLongBook() {
+	    		return pages > 300; 
+	    }
 
 	    // 7. Setters with Validation
 	    public void setTitle(String title) {
@@ -75,6 +84,14 @@ public class Book {
 	            System.out.println("Invalid year. Must be between 1400 and 2026.");
 	        }
 	    }
+	    // task 1
+	    public void setPages(int pages) { 
+	    	if(pages> 0) {
+	    		this.pages = pages;
+	    	}else {
+	    		System.out.println("Invalid pages! Must be > 0.");
+	    	}
+	    }
 
 	    // 8. Behavior
 	    public void displayInfo() {
@@ -82,6 +99,8 @@ public class Book {
 	        System.out.println("Author : " + author);
 	        System.out.println("Price  : " + price + " DA");
 	        System.out.println("Year   : " + year);
+	        // task 1
+	        System.out.println("Pages  : " + pages); 
 	        System.out.println("------------------------------------");
 	    }
 

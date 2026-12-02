@@ -5,7 +5,7 @@ public class Main {
 	    public static void main(String[] args) {
 
 	        // A. Create book1 via the PARAMETERIZED constructor
-	        Book book1 = new Book("Clean Code", "Robert C. Martin", 3200.0, 2008);
+	        Book book1 = new Book("Clean Code", "Robert C. Martin", 3200.0, 2008, 450);
 
 	        // B. Create book2 via the DEFAULT constructor + setters
 	       Book book2 = new Book();
@@ -41,7 +41,32 @@ public class Main {
 	        book3.setTitle("Clean Code (2nd Edition)");
 	        System.out.println("\n=== Book 3 (copy of Book 1) ===");
 	        book3.displayInfo();
+	        // task 2
+            System.out.println("\n===Book 4 ===");
+            Book book4 = new Book("Atomic habits", "James Clear", 2500.0, 2018, 320);
+            book4.displayInfo();
+         // Task 3: Full Validation Test on book4
+            System.out.println("\n--- Task 3: Testing invalid values on book4 ---");
+            
+            book4.setPages(0);
+            book4.displayInfo();
 
+            book4.setPages(-10);
+            book4.displayInfo();
+
+            book4.setYear(2050);
+            book4.displayInfo();
+
+            System.out.println("\n--- Testing valid values on book4 ---");
+            book4.setPages(400);
+            book4.setYear(2022);
+            book4.displayInfo();
+         // Task 4
+            System.out.println("\n--- Task 4: Checking long books ---");
+            System.out.println(book1.getTitle() + " is long? " + book1.isLongBook());
+            System.out.println(book2.getTitle() + " is long? " + book2.isLongBook());
+            System.out.println(book3.getTitle() + " is long? " + book3.isLongBook());
+            System.out.println(book4.getTitle() + " is long? " + book4.isLongBook());
 	        // H. Static counter
 	        System.out.println("Total books created: " + Book.getBookCount());
 	    }
